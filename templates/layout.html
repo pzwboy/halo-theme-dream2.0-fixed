@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      th:fragment="html (head, content)">
+  <head>
+    <meta charset="UTF-8" />
+    <title th:if="${head == null}" th:text="${site.title}"></title>
+    <th:block th:if="${head != null}"><th:block th:replace="${head}" /></th:block>
+  </head>
+  <body>
+    <main>
+      <th:block th:replace="${content}" />
+    </main>
+    <halo:footer />
+  </body>
+</html>
