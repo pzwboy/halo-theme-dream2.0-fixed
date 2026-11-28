@@ -6,21 +6,12 @@
       ? ''
       : (webFont == 'custom'
           ? #strings.defaultString(theme.config.basic_style.custom_font, '')
-          : #strings.defaultString(#theme.assets('/font/' + webFont), ''))},
-    fontFormat = ${#strings.isEmpty(fontSrc)
-      ? ''
-      : (fontSrc.endsWith('.ttf')
-          ? 'truetype'
-          : (fontSrc.endsWith('.eot')
-              ? 'embedded-opentype'
-              : fontSrc.replaceAll('^.*\.([\w]+)$', '$1')))}">
+          : #strings.defaultString(#theme.assets('/font/' + webFont), ''))}">
 
     [(${#strings.isEmpty(fontSrc)
       ? ''
       : at + 'font-face { font-family: "Dream Font"; font-display: swap; font-weight: 400; src: url("'
-        + fontSrc + '")'
-        + (#strings.isEmpty(fontFormat) ? '' : ' format("' + fontFormat + '")')
-        + '; }'
+        + fontSrc + '"); }'
     })]
 
     html {
